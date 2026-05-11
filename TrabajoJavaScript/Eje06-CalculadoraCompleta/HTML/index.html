@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculadora</title>
+</head>
+<body>
+
+  <h2>Calculadora</h2>
+
+  <!-- Pantalla donde se muestran los números -->
+  <input type="text" id="pantalla" readonly>
+
+  <!-- Contenedor donde se crearán los botones dinámicamente -->
+  <div id="botones"></div>
+
+  <script>
+
+    // Guardamos referencia al input (pantalla)
+    let pantalla = document.getElementById("pantalla");
+
+    // Guardamos el contenedor donde irán los botones
+    let contenedor = document.getElementById("botones");
+
+    // Array con todos los botones que queremos crear
+    let botones = [
+      "7","8","9","/",
+      "4","5","6","*",
+      "1","2","3","-",
+      "0",".","=","+",
+      "C"
+    ];
+
+    // Recorremos el array para crear los botones uno por uno
+    for (let i = 0; i < botones.length; i++) {
+
+      // Creamos un botón HTML
+      let btn = document.createElement("button");
+
+      // Le ponemos el texto (ej: 7, +, =, etc.)
+      btn.textContent = botones[i];
+
+      // Definimos qué pasa cuando el usuario hace click
+      btn.onclick = function() {
+
+        // Si el botón es "=" → calcular resultado
+        if (botones[i] === "=") {
+          try {
+            // eval ejecuta la operación escrita (ej: "2+3*4")
+            pantalla.value = eval(pantalla.value);
+          } catch {
+            // Si hay error (ej: operación mal escrita)
+            pantalla.value = "Error";
+          }
+
+        // Si el botón es "C" → limpiar pantalla
+        } else if (botones[i] === "C") {
+          pantalla.value = "";
+
+        // En cualquier otro caso → añadir el valor a la pantalla
+        } else {
+          pantalla.value += botones[i];
+        }
+
+      };
+
+      // Añadimos el botón al contenedor en el HTML
+      contenedor.appendChild(btn);
+    }
+
+  </script>
+
+</body>
+</html>
